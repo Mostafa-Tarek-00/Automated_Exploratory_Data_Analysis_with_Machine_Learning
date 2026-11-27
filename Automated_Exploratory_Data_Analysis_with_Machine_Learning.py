@@ -53,7 +53,6 @@ def preprocess_data(df):
                    
                 else:
                     label_encoder = LabelEncoder()
-                    df["Length of Stay"]=pd.to_numeric(df["Length of Stay"],errors='coerce')
 
                     print(df[column_name])
                     encoded_values = label_encoder.fit_transform(df[column_name])
