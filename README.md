@@ -37,7 +37,7 @@ Answer the prompts in the terminal: columns to drop (type `NO` to stop), the tar
 
 ## Status and next steps
 
-- **Regression works end to end.** The classification menu (logistic regression, random forest, XGBoost) is listed but not wired to models yet.
+- **Regression and classification both work end to end** (classification: logistic regression, random forest, XGBoost), on pandas 2 and pandas 3. Classification reports accuracy only.
 - The cleaning step has a line written for one dataset (`Length of Stay`); making it generic is the first fix.
 - Planned: classification metrics (precision, recall, F1), date columns, and a GUI for predicting new rows.
 

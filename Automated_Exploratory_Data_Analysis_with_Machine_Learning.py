@@ -6,6 +6,7 @@
 
 import pandas as pd
 import numpy as np
+from pandas.api.types import is_object_dtype, is_string_dtype
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression, Lasso, Ridge, LogisticRegression
@@ -46,7 +47,8 @@ def preprocess_data(df):
     # Comming Soon ==>> Work with Date Format (It has some erros now)
     for column_name in df.columns:
         column_data = df[column_name]
-        if df[column_name].dtype == 'object':
+        # Text columns: 'object' on pandas 2, the new 'str' type on pandas 3.
+        if is_object_dtype(df[column_name].dtype) or is_string_dtype(df[column_name].dtype):
             try:
                 converted_column = pd.to_numeric(column_data.str.strip('"'), errors='coerce')
                 if not converted_column.isna().any():
