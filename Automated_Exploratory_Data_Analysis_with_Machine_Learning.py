@@ -8,8 +8,9 @@ import pandas as pd
 import numpy as np
 from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression, Lasso, Ridge
-from xgboost import XGBRegressor
+from sklearn.linear_model import LinearRegression, Lasso, Ridge, LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBRegressor, XGBClassifier
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.svm import SVR
 from sklearn.metrics import accuracy_score, r2_score, mean_absolute_error, mean_squared_error
@@ -217,7 +218,15 @@ else:
     print("Invalid choice. Exiting.")
     exit()
 
-if chosen_algorithm == "Linear Regression":
+if problem_type == "1":
+    # Classification models (XGBoost here is the classifier, not the regressor)
+    if chosen_algorithm == "Logistic Regression":
+        model = LogisticRegression(max_iter=1000)
+    elif chosen_algorithm == "Random Forest":
+        model = RandomForestClassifier(random_state=42)
+    else:
+        model = XGBClassifier()
+elif chosen_algorithm == "Linear Regression":
     model = LinearRegression()
 elif chosen_algorithm == "Lasso":
     model = Lasso()
